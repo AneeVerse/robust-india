@@ -2,6 +2,7 @@ import Image from 'next/image';
 import BookACall from '@/components/BookCallSection';
 import FooterSection from '@/components/FooterSection';
 import ChemicalFamilySection from '@/components/ChemicalFamilySection';
+import ServiceSlider from '@/components/ServiceSlider';
 
 interface Service {
   slug: string;
@@ -14,18 +15,6 @@ interface Service {
 }
 
 const services: Service[] = [
-  {
-    slug: 'chemical-products',
-    title: 'Chemical Products',
-    description: 'Our Chemical Products division sources a comprehensive range of high-purity specialty and bulk chemicals from leading global producers. From precise formulation and rigorous quality assurance testing to custom packaging and compliant distribution, we manage every aspect of the supply chain to deliver tailored solutions that meet the exacting specifications of clients across industries. Our expertise in regulatory compliance and logistical coordination ensures safe, reliable delivery, helping businesses innovate and scale with confidence.',
-    image: '/images/project/slug1/chemical-product-thumbnail.png',
-    fullImage: '/images/project/slug1/chemical-product-1.png',
-    smallImages: [
-      '/images/project/slug1/chemical-product-3.png',
-      '/images/project/slug1/chemical-product-2.png',
-    ],
-    tags: ['Chemical Products', 'Global Distribution', 'Packaging', 'Brand Identity'],
-  },
   {
     slug: 'ftwz',
     title: 'FTWZ',
@@ -78,22 +67,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <h1 className="text-5xl font-normal text-gray-900 mb-4" style={{ fontFamily: 'NoiGrotesk, sans-serif' }}>{service.title}</h1>
         <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-6" style={{ fontFamily: 'NoiGrotesk, sans-serif' }}>{service.description}</p>
         
-        {service.slug === 'chemical-products' ? (
-          // Chemical Family section for chemical-products page
-          <ChemicalFamilySection />
-        ) : (
-          // Original Services provided section for other services
-          <>
-            <p className="text-lg font-semibold mb-4 text-gray-900 mt-10" style={{ fontFamily: 'NoiGrotesk, sans-serif' }}>Services provided</p>
-            <div className="flex flex-wrap gap-4 mb-12 mt-10 -ml-4">
-              {service.tags.map((tag) => (
-                <span key={tag} className="inline-block bg-[#f5f5f5] text-[#222] rounded-[1.2rem] px-4 py-1 text-base font-medium">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </>
-        )}
+        {/* Services provided section */}
+        <p className="text-lg font-semibold mb-4 text-gray-900 mt-10" style={{ fontFamily: 'NoiGrotesk, sans-serif' }}>Services provided</p>
+        <div className="flex flex-wrap gap-4 mb-12 mt-10 -ml-4">
+          {service.tags.map((tag) => (
+            <span key={tag} className="inline-block bg-[#f5f5f5] text-[#222] rounded-[1.2rem] px-4 py-1 text-base font-medium">
+              {tag}
+            </span>
+          ))}
+        </div>
       </div>
       {/* Stats section */}
       <div className="w-full px-4 sm:px-6 md:px-5 mb-16">
@@ -123,17 +105,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </div>
       {/* Additional service showcase images */}
-      {service.slug !== 'chemical-products' && (
-        <div className="w-full mb-16">
-          <Image
-            src={service.fullImage}
-            alt={service.title}
-            width={1920}
-            height={1080}
-            className="w-full h-[95vh] object-cover rounded-xl"
-          />
-        </div>
-      )}
+      <div className="w-full mb-16">
+        <Image
+          src={service.fullImage}
+          alt={service.title}
+          width={1920}
+          height={1080}
+          className="w-full h-[95vh] object-cover rounded-xl"
+        />
+      </div>
       <div className="w-full mb-16 -mt-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
           {service.smallImages.map((src, idx) => (
@@ -148,6 +128,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           ))}
         </div>
       </div>
+      
+      {/* Supporting Diverse Industrial Sectors Section */}
+      <div className="w-full overflow-x-hidden">
+        <ServiceSlider />
+      </div>
+
       <BookACall />
    
       <div className="mt-0 mb-24 sm:mb-2">
